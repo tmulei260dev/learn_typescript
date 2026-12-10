@@ -1,3 +1,5 @@
+import * as readline from 'node:readline/promises';
+import { stdin, stdout } from 'node:process';
 console.log();
 console.log("Hello world!");
 function sayHi(person, date) {
@@ -277,9 +279,7 @@ function padLeft(padding, input) {
     if (typeof padding === "number") {
         return " ".repeat(padding) + input;
     }
-    else
-        (typeof padding === "string");
-    {
+    else {
         return padding + input;
     }
 }
@@ -319,8 +319,8 @@ let family = {
 };
 let teamName = "endTimeBelievers Group";
 let somCountry = null;
-console.log(`typeof teamName: ${typeof languages}`);
-console.log(`typeof teamName: ${typeof family}`);
+console.log(`typeof languages: ${typeof languages}`);
+console.log(`typeof family: ${typeof family}`);
 console.log(`typeof teamName: ${typeof teamName}`);
 console.log();
 findTruth(teamName);
@@ -329,6 +329,239 @@ findTruth(languages);
 console.log();
 findTruth(somCountry);
 console.log();
+// continuation, 09-12-2026
+function predictIfString(x, y) {
+    if (x === y) {
+        console.log(`${x.toUpperCase()}`);
+    }
+    else {
+        console.log(`x: ${x}`);
+        console.log(`y: ${y}`);
+    }
+}
+let x = "donald trump";
+let y = "house";
+predictIfString(x, y);
 console.log();
-export {};
+function firstElement(arr) {
+    return arr[0];
+}
+let days = ["first", "second", "third", "fourth"];
+let houseNumbers = [13, 14, 15, 16, 17];
+console.log(`\nfirst element in days array: ${firstElement(days)}`);
+console.log(`\nfirst element in houseNumbers array: ${firstElement(houseNumbers)}`);
+function greetSomeone(name) {
+    console.log(`Hello ${name !== null ? name : ""}`);
+}
+console.log();
+greetSomeone();
+console.log();
+greetSomeone("Josh");
+let favFood = "manna";
+let bestNumbers = ["one", "two", "three", "seven", "twelve", "forty", "seventy-two"];
+console.log(`\nlength of ${favFood}: ${favFood.length}`);
+console.log(`length of "${bestNumbers.join(", ")}": ${bestNumbers.length}`);
+function elementLength(x) {
+    return x.length;
+}
+console.log(`\nlength of ${favFood}: ${elementLength(favFood)}`);
+console.log(`length of "${bestNumbers.join(", ")}": ${elementLength(bestNumbers)}`);
+// generics
+function identity(arg) {
+    return arg;
+}
+let arg_1;
+arg_1 = identity(37);
+console.log(`\nidentity(37): ${arg_1}`);
+function identity_2(arg) {
+    return arg;
+}
+console.log(`\nidentity_2("bible"): ${identity_2("bible")}`);
+function identity_3(arg) {
+    return arg;
+}
+let plate_1 = {
+    shape: "circle",
+    color: "brown",
+    ageInMonths: 4.23,
+    plateIsNew: true,
+};
+let plate_1_returned = identity_3(plate_1);
+console.log(`\nplate_1_returned:`);
+console.log(plate_1_returned);
+let plate_2 = {
+    shape: "oval",
+    color: "pink",
+    ageInMonths: 7.82,
+    plateIsNew: false,
+};
+let plate_2_returned;
+plate_2_returned = identity_3(plate_2);
+console.log(`\nplate_2_returned:`);
+console.log(plate_2_returned);
+function identity_4(parameter) {
+    return parameter;
+}
+let plate_3 = {
+    shape: "elliptical",
+    color: "light-blue",
+    ageInMonths: 2.14,
+    plateIsNew: true,
+};
+let plate_3_returned = identity_4(plate_3);
+console.log(`\nplate_3_returned:`);
+console.log(plate_3_returned);
+function identity_5(parameter) {
+    console.log(`Length of supplied variable: ${parameter.length}`);
+    return parameter;
+}
+let plate_5 = [
+    {
+        shape: "rectangular",
+        color: "beige",
+        ageInMonths: 3.59,
+        plateIsNew: true,
+    },
+    {
+        shape: "circle",
+        color: "red",
+        ageInMonths: 5.87,
+        plateIsNew: false,
+    },
+    {
+        shape: "square",
+        color: "purple",
+        ageInMonths: 6.32,
+        plateIsNew: false,
+    },
+];
+//identity_5(plate_5);
+console.log();
+let plate_5_returned = identity_5(plate_5);
+console.log(`\nplate_5_returned:`);
+console.log(plate_5_returned);
+let friendsList_1 = [
+    { friendName: "Josh", friendAge: 26, friendhobby: "swimming", friendGenuine: true },
+    { friendName: "Peter", friendAge: 25, friendhobby: "reading", friendGenuine: true },
+    { friendName: "Josh", friendAge: 29, friendhobby: "hiking", friendGenuine: false },
+    { friendName: "Paul", friendAge: 27, friendhobby: "riding", friendGenuine: true },
+];
+function getMember(friendsList, index) {
+    return friendsList[index];
+}
+let friend_1_returned = getMember(friendsList_1, 1);
+console.log(`\nFriend returned:`);
+console.log(friend_1_returned);
+let friendsList_2 = ["Patrick", "Norman", "Aaron", "Jude", "Moses", "Henry"];
+let friend_2_returned = getMember(friendsList_2, 2);
+console.log(`\nFriend 2 returned:`);
+console.log(friend_2_returned);
+let friendsList_3 = {
+    friendName: "Josh", friendAge: 26, friendhobby: "swimming", friendGenuine: true,
+};
+let friend_hobby = getMember(friendsList_3, "friendhobby");
+console.log(`\nFriend hobby:`);
+console.log(friend_hobby);
+// read input from user
+const rl = readline.createInterface({
+    input: stdin,
+    output: stdout
+});
+console.log();
+async function getInput() {
+    const name = await rl.question("Enter your name: ");
+    console.log(`Your name is ${name}.`);
+    rl.close();
+}
+// getInput();
+let innerCircle = { friendName: "Isaac", friendAge: 26, friendhobby: "reading the bible", friendGenuine: true, };
+console.log(`\nInner circle: ${innerCircle}`);
+console.log(`\nInner circle:`);
+console.log(innerCircle);
+class Point {
+    x = 0;
+    y = 0;
+}
+let pt_1 = new Point();
+pt_1.x = 3;
+pt_1.y = 5;
+console.log(`\npt_1: (${pt_1.x}, ${pt_1.y})`);
+class GoodGreeter {
+    name;
+    constructor() {
+        this.name = "Josh";
+    }
+}
+class Point_2 {
+    x;
+    y;
+    constructor(x = 0, y = 0) {
+        this.x = x;
+        this.y = y;
+    }
+}
+class Person {
+    firstName;
+    sex;
+    physicalAddress;
+    age;
+    constructor(firstNameArg, sexArg, physicalAddressArg, ageArg) {
+        this.firstName = firstNameArg;
+        this.sex = sexArg;
+        this.physicalAddress = physicalAddressArg;
+        this.age = ageArg;
+    }
+    displayDetails() {
+        console.log(`Firsts Name: ${this.firstName}`);
+        console.log(`Sex: ${this.sex}`);
+        console.log(`Physical Address: ${this.physicalAddress}`);
+        console.log(`Age: ${this.age}`);
+    }
+}
+class Employee extends Person {
+    department;
+    salary;
+    constructor(firstNameArg, sexArg, physicalAddressArg, ageArg, departmentArg, salaryArg) {
+        super(firstNameArg, sexArg, physicalAddressArg, ageArg);
+        this.department = departmentArg;
+        this.salary = salaryArg;
+    }
+    newSalary() {
+        return (this.salary * 0.4) + this.salary;
+    }
+    employeeDetails() {
+        super.displayDetails();
+        console.log(`Department: ${this.department}`);
+        console.log(`Salary: ${this.salary}`);
+    }
+}
+let employee_2 = new Employee("Jonathan", "male", "Waithaka Kikuyu Road, Nairobi", 26, "IT Department", 60000);
+console.log();
+employee_2.employeeDetails();
+let employee_2_newSalary = employee_2.newSalary();
+console.log(`New salary: ${employee_2_newSalary}`);
+class BankAccount {
+    accountNumber;
+    _balance = 0;
+    constructor(accountNumberArg) {
+        this.accountNumber = accountNumberArg;
+    }
+    get balance() {
+        return this._balance;
+    }
+    deposit(amount) {
+        this._balance += amount;
+    }
+    withdraw(amount) {
+        this._balance -= amount;
+    }
+}
+let acc_1 = new BankAccount("ac001");
+acc_1.deposit(84000);
+acc_1.deposit(9000);
+console.log();
+console.log(`current balance: ${acc_1.balance}`);
+acc_1.withdraw(4000);
+console.log(`current balance: ${acc_1.balance}`);
+console.log();
 //# sourceMappingURL=hello.js.map
